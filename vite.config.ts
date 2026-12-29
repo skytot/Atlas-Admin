@@ -62,7 +62,8 @@ export default defineConfig(({ mode }) => {
           assetFileNames: 'assets/[ext]/[name]-[hash].[ext]',
           manualChunks: {
             vue: ['vue', 'vue-router', 'pinia'],
-            utils: ['axios']
+            utils: ['axios'],
+            icons: ['@vicons/ionicons5'] // 图标库单独打包，提升首屏加载速度
           }
         }
       },

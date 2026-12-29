@@ -3,7 +3,7 @@
  * 提供响应式的认证状态和操作
  */
 
-import { ref, computed, readonly, onMounted, onUnmounted } from 'vue'
+import { ref, computed, readonly, onMounted, onBeforeUnmount } from 'vue'
 import { auth } from '@/core/auth'
 import type { LoginCredentials, UserInfo } from '@/core/auth/types'
 
@@ -132,16 +132,12 @@ export function useAuth() {
     }
   }
 
-  // 生命周期管理 - 添加备用清理机制
+  // 生命周期管理
   onMounted(() => {
     startAuthSync()
   })
 
   onBeforeUnmount(() => {
-    stopAuthSync()
-  })
-
-  onUnmounted(() => {
     stopAuthSync()
   })
 

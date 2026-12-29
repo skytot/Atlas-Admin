@@ -68,9 +68,12 @@ class InternalLogger implements Logger {
     this.level = level
   }
 
-  /** 设置日志开关。 */
+  /** 设置日志开关（同步到 localStorage）。 */
   setEnabled(enabled: boolean): void {
     this.enabled = enabled
+    if (typeof window !== 'undefined' && window.localStorage) {
+      localStorage.setItem('__ENABLE_LOGGER__', String(enabled))
+    }
   }
 
   /** 启用日志输出。 */
@@ -81,6 +84,19 @@ class InternalLogger implements Logger {
   /** 禁用日志输出。 */
   disable(): void {
     this.setEnabled(false)
+  }
+
+  /** 重置为环境默认状态（清除 localStorage 设置）。 */
+  reset(): void {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      localStorage.removeItem('__ENABLE_LOGGER__')
+    }
+    this.enabled = import.meta.env.DEV
+  }
+
+  /** 获取当前启用状态。 */
+  isEnabled(): boolean {
+    return this.enabled
   }
 
   /** 增加自定义 Transport。 */
@@ -119,7 +135,29 @@ class InternalLogger implements Logger {
   }
 }
 
-export const logger: Logger = new InternalLogger()
+/**
+ * 根据环境和 localStorage 决定 logger 是否启用。
+ * - 开发环境：默认开启
+ * - 其他环境：默认关闭，但可通过 localStorage 手动启用
+ */
+function getInitialEnabledState(): boolean {
+  const LOGGER_STORAGE_KEY = '__ENABLE_LOGGER__'
+  
+  // 检查 localStorage 设置
+  if (typeof window !== 'undefined' && window.localStorage) {
+    const stored = localStorage.getItem(LOGGER_STORAGE_KEY)
+    if (stored !== null) {
+      return stored === 'true'
+    }
+  }
+  
+  // 未设置时：开发环境默认开启，其他环境默认关闭
+  return import.meta.env.DEV
+}
+
+export const logger: Logger = new InternalLogger({
+  enabled: getInitialEnabledState()
+})
 
 /** 创建独立的 Logger 实例。 */
 export function createLogger(options?: LoggerOptions): Logger {

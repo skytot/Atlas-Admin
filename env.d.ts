@@ -32,3 +32,8 @@ declare module '*.vue' {
   const component: DefineComponent
   export default component
 }
+
+// 全局 window 类型扩展
+interface Window {
+  logger: import('@/core/logger').Logger
+}

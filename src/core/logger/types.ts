@@ -54,6 +54,8 @@ export interface Logger {
   setEnabled: (enabled: boolean) => void
   enable: () => void
   disable: () => void
+  reset: () => void
+  isEnabled: () => boolean
   addTransport: (transport: LogTransport) => void
   removeTransport: (transport: LogTransport) => void
 }

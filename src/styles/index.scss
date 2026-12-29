@@ -1,8 +1,56 @@
 @use './variables' as *;
-@use './themes/light';
-@use './themes/dark';
 
-// 导入变量和主题
+// ========== CSS 变量主题系统 ==========
+:root {
+  // 主色系
+  --primary-color: #358cf1;
+  --primary-color-hover: #236ccc;
+  --primary-color-pressed: #1958b3;
+  --success-color: #18a058;
+  --warning-color: #f0a020;
+  --error-color: #d03050;
+  --info-color: #2080f0;
+
+  // 基础色
+  --card-color: #fff;
+  --text-color: rgb(51, 54, 57);
+  --border-color: rgba(224, 224, 230, 1);
+  --divider-color: rgba(217, 217, 217, 0.4);
+
+  // Pro Layout 变量
+  --pro-layout-bg-color: #fff;
+  --pro-layout-content-bg-color: #f0f2f5;
+  --pro-layout-z-index: 1000;
+  --pro-layout-header-height: 64px;
+  --pro-layout-tabbar-height: 40px;
+  --pro-layout-sidebar-width: 200px;
+  --pro-layout-sidebar-collapsed-width: 64px;
+
+  // z-index 层级
+  --z-index-base: 0;
+  --z-index-sidebar: 1005;
+  --z-index-header: 1010;
+  --z-index-tabs: 1008;
+  --z-index-dropdown: 2000;
+  --z-index-popover: 2010;
+  --z-index-modal: 2020;
+  --z-index-drawer: 2030;
+  --z-index-message: 3000;
+  --z-index-notification: 3010;
+
+  // 透明度控制
+  --header-opacity: 1;
+  --sidebar-opacity: 1;
+  --container-opacity: 1;
+
+  // 阴影
+  --box-shadow: 0 1px 2px -2px rgba(0, 0, 0, .08), 
+                 0 3px 6px 0 rgba(0, 0, 0, .06), 
+                 0 5px 12px 4px rgba(0, 0, 0, .04);
+  
+  // 动画
+  --bezier: cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 // 全局样式重置
 * {
@@ -14,6 +62,7 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
+  overflow: hidden;
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: $font-size-base;
@@ -24,6 +73,8 @@ body {
 
 #app {
   height: 100%;
+  width: 100%;
+  overflow: hidden;
 }
 
 // 滚动条样式
@@ -206,4 +257,45 @@ body {
 }
 .pr-xl {
   padding-right: $spacing-xl;
+}
+
+// ========== 页面加载进度条增强 ==========
+.n-loading-bar-container {
+  z-index: 9999 !important;
+}
+
+.n-loading-bar {
+  box-shadow: 0 2px 4px rgba(53, 140, 241, 0.3);
+  transition: all 0.3s var(--bezier, ease);
+}
+
+// loading bar 动画
+@keyframes loading-bar-shimmer {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+// 为loading bar添加微光效果
+:deep(.n-loading-bar--loading) {
+  background: linear-gradient(
+    90deg,
+    var(--primary-color, #358cf1) 0%,
+    var(--primary-color-hover, #236ccc) 50%,
+    var(--primary-color, #358cf1) 100%
+  );
+  background-size: 200% 100%;
+  animation: loading-bar-shimmer 1.5s ease-in-out infinite;
+}
+
+:deep(.n-loading-bar--finishing) {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:deep(.n-loading-bar--error) {
+  background: var(--error-color, #d03050) !important;
+  box-shadow: 0 2px 4px rgba(208, 48, 80, 0.3);
 }

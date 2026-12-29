@@ -3,7 +3,7 @@ import type { LogPayload, LogTransport } from '../types'
 export const consoleTransport: LogTransport = {
   log(payload: LogPayload): void {
     const { level, message, args, timestamp, context, tags } = payload
-    const time = new Date(timestamp).toISOString()
+    const time = new Date(timestamp).toLocaleString()
 
     const extras = buildExtras({ args, context, tags })
 
